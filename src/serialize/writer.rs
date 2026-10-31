@@ -28,6 +28,10 @@ impl BytesWriter {
         }
     }
 
+    pub fn len(&self) -> usize {
+        self.len
+    }
+
     pub fn finish<'py>(self, py: Python<'py>) -> Bound<'py, PyBytes> {
         unsafe {
             let this = ManuallyDrop::new(self);

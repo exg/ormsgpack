@@ -40,6 +40,7 @@ fn ormsgpack(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add("__version__", env!("CARGO_PKG_VERSION"))?;
     module.add("Ext", state.serialize.ext.type_object.bind(py))?;
     module.add("Fragment", state.serialize.fragment.type_object.bind(py))?;
+    module.add_class::<serialize::PyPacker>()?;
     module.add(
         "MsgpackDecodeError",
         state.deserialize.MsgpackDecodeError.bind(py),

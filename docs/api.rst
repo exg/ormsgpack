@@ -211,3 +211,17 @@ API Reference
    A class whose instances are objects in MessagePack format and are serialized as is. The
    instantiation argument is a ``bytes`` object and is validated to contain a single
    object in MessagePack format.
+
+.. py:class:: Packer()
+
+   A serializer that stores a sequence of serialized objects.
+
+   .. py:method:: pack(obj, /, default=None, option=None)
+
+      Serializes a Python object as :py:func:`packb` does, appends the result to the
+      sequence and returns its size in bytes. A serialization error empties the packer.
+
+   .. py:method:: flush()
+
+      Returns the sequence of serialized objects as a :py:obj:`bytes` object and empties
+      the packer. This is a zero-copy operation.

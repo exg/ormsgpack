@@ -19,6 +19,7 @@ mod frozendict;
 mod list;
 mod memoryview;
 mod numpy;
+mod packer;
 mod pydantic;
 mod serializer;
 mod state;
@@ -27,5 +28,6 @@ mod tuple;
 mod uuid;
 mod writer;
 
+pub use packer::PyPacker;
 pub use serializer::{serialize, Error, Serialize, Serializer};
 pub use state::State;
